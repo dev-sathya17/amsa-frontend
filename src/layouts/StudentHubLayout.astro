@@ -1,0 +1,69 @@
+---
+import MainLayout from './MainLayout.astro';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const { title = "AMSA Student Hub", description = "Student resources and information hub" } = Astro.props;
+
+const pathname = Astro.url.pathname;
+
+const sidebarItems = [
+  { name: 'Dashboard', path: '/student-hub' },
+  { name: 'Academic Resources', path: '/student-hub/resources' },
+  { name: 'Internship Openings', path: '/student-hub/internships' },
+  { name: 'Placement Portal', path: '/student-hub/placements' },
+  { name: 'Competitions', path: '/student-hub/competitions' },
+  { name: 'Scholarships', path: '/student-hub/scholarships' },
+  { name: 'Higher Studies', path: '/student-hub/higher-studies' },
+  { name: 'Career Guidance', path: '/student-hub/career-guidance' },
+];
+
+const isActive = (path: string) => {
+  // exact match
+  return pathname === path || pathname === `${path}/`;
+};
+---
+
+<MainLayout title={title} description={description}>
+  <div class="bg-white py-10 border-b border-slate-100 mb-8">
+    <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+      <span class="text-xs font-bold text-blue-700 uppercase tracking-widest mb-1 block">Students Hub</span>
+      <h1 class="text-3xl font-extrabold text-slate-900 leading-tight">Student Support Portal</h1>
+    </div>
+  </div>
+  
+  <div class="container mx-auto px-4 sm:px-6 lg:px-8 py-4 flex-grow">
+    <div class="grid grid-cols-1 lg:grid-cols-4 gap-8">
+      
+      <!-- Left sidebar -->
+      <aside class="lg:col-span-1">
+        <div class="sticky top-20 bg-white p-5 rounded-xl border border-slate-100 shadow-sm space-y-2">
+          <p class="text-[10px] text-slate-400 font-bold uppercase tracking-wider px-3 mb-3">Navigation Menu</p>
+          <nav class="space-y-1">
+            {sidebarItems.map((item) => (
+              <a
+                href={item.path}
+                class={`block px-3 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all duration-300 ${
+                  isActive(item.path)
+                    ? 'text-blue-700 bg-blue-50/70'
+                    : 'text-slate-600 hover:text-blue-700 hover:bg-slate-50'
+                }`}
+              >
+                {item.name}
+              </a>
+            ))}
+          </nav>
+        </div>
+      </aside>
+      
+      <!-- Right content pane -->
+      <main class="lg:col-span-3 bg-white p-6 sm:p-8 rounded-xl border border-slate-100 shadow-sm min-h-[400px] flex flex-col">
+        <slot />
+      </main>
+      
+    </div>
+  </div>
+</MainLayout>

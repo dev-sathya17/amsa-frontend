@@ -1,0 +1,24 @@
+---
+import announcements from '../../data/announcements/announcements.json';
+import AnnouncementCard from '../../components/AnnouncementCard.astro';
+
+// Filter active announcements (date >= 2026-06-10)
+const currentAnnouncements = announcements.filter(
+  (ann) => new Date(ann.date).getTime() >= new Date('2026-06-10').getTime()
+);
+---
+<section>
+  <h2 class="text-2xl font-bold text-slate-900 mb-6 border-b border-slate-100 pb-3 flex items-center gap-2">
+    <span class="w-1.5 h-6 bg-blue-700 rounded-full"></span>
+    Active Notices
+  </h2>
+  {currentAnnouncements.length > 0 ? (
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+      {currentAnnouncements.map((ann) => (
+        <AnnouncementCard announcement={ann} />
+      ))}
+    </div>
+  ) : (
+    <p class="text-xs text-slate-500 font-medium italic">No active notices at this time.</p>
+  )}
+</section>

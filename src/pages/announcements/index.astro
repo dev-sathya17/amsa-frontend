@@ -1,0 +1,20 @@
+---
+import MainLayout from '../../layouts/MainLayout.astro';
+import NoticeBoard from '../../components/announcements/NoticeBoard.astro';
+import Archive from '../../components/announcements/Archive.astro';
+---
+
+<MainLayout title="AMSA | Notice Board">
+  <div class="bg-white py-12 border-b border-slate-100">
+    <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+      <span class="text-xs font-bold text-blue-700 uppercase tracking-widest mb-1.5 block">Notice Board</span>
+      <h1 class="text-4xl font-extrabold text-slate-900 mb-1">Announcements & News</h1>
+      <p class="text-slate-500 font-medium text-sm sm:text-base">Updates on coursework, scholarship deadlines, and achievements.</p>
+    </div>
+  </div>
+  
+  <div class="container mx-auto px-4 sm:px-6 lg:px-8 py-16 space-y-16 max-w-4xl">
+    <NoticeBoard />
+    <Archive />
+  </div>
+</MainLayout>

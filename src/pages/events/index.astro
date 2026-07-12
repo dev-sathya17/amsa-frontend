@@ -1,0 +1,437 @@
+---
+import MainLayout from '../../layouts/MainLayout.astro';
+import upcomingEvents from '../../data/events/upcoming.json';
+import pastEvents from '../../data/events/archive.json';
+import EventCard from '../../components/EventCard.astro';
+
+// Sort past events by date descending
+const sortedPastEvents = [...pastEvents].sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());
+
+// Combine all events in a single list for lookup in the client-side modal script
+const allEvents = [...upcomingEvents, ...pastEvents];
+---
+
+<MainLayout title="AMSA | Events & Workshops">
+  <!-- Events Cover Header (Mockup matched) -->
+  <div class="relative w-full h-[55vh] min-h-[420px] flex items-center justify-start bg-slate-950 text-white overflow-hidden select-none">
+    <!-- Cover Background Photo -->
+    <img 
+      src="/images/events/events_cover.png" 
+      alt="Lecture Auditorium Events Cover" 
+      class="absolute inset-0 w-full h-full object-cover opacity-25 object-center" 
+    />
+    <!-- Overlay dark gradients -->
+    <div class="absolute inset-0 bg-gradient-to-r from-slate-950 via-slate-950/40 to-transparent"></div>
+    <div class="absolute inset-0 bg-slate-950/10"></div>
+
+    <div class="container mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-left mr-auto max-w-3xl space-y-6">
+      <span class="text-xs font-bold text-amber-500 uppercase tracking-widest block mb-1">AMSA Gatherings</span>
+      <h1 class="text-4xl sm:text-5xl md:text-6xl font-black tracking-tight leading-tight uppercase">
+        Events That Inspire, <br />
+        <span class="text-amber-400">Connections</span> That Last.
+      </h1>
+      <div class="w-16 h-1 bg-amber-400 rounded"></div>
+      <p class="text-sm sm:text-base text-slate-300 leading-relaxed font-medium max-w-xl pt-2">
+        From insightful talks to exciting cultural nights, our events create opportunities to learn, grow, and bond together.
+      </p>
+    </div>
+  </div>
+
+  <div class="container mx-auto px-4 sm:px-6 lg:px-8 py-20 space-y-24 relative z-10">
+    
+    <!-- Section 1: Upcoming Events (Placed on top per instructions) -->
+    <section class="space-y-10">
+      <div class="text-center max-w-2xl mx-auto space-y-2">
+        <div class="flex items-center justify-center gap-4">
+          <div class="h-[1px] w-12 sm:w-20 bg-amber-400/40"></div>
+          <h2 class="text-2xl sm:text-3xl font-black text-[#0B132B] uppercase tracking-wide">Upcoming Events</h2>
+          <div class="h-[1px] w-12 sm:w-20 bg-amber-400/40"></div>
+        </div>
+        <div class="text-amber-500 text-sm font-bold">★</div>
+        <p class="text-xs sm:text-sm text-slate-500 font-bold max-w-lg mx-auto">Exciting events ahead! Mark your calendars and join us.</p>
+      </div>
+
+      {upcomingEvents.length > 0 ? (
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+          {upcomingEvents.map((event, index) => (
+            <div class="h-full">
+              <EventCard event={event} index={index} isUpcoming={true} />
+            </div>
+          ))}
+        </div>
+      ) : (
+        <div class="text-center py-16 bg-slate-50 rounded-xl border border-slate-100 p-8 max-w-lg mx-auto">
+          <p class="text-slate-500 font-medium">No upcoming events scheduled currently. Check back soon!</p>
+        </div>
+      )}
+    </section>
+
+    <!-- Section 2: Past Events (With filter tabs, placed below) -->
+    <section class="space-y-10">
+      <div class="text-center max-w-2xl mx-auto space-y-2">
+        <div class="flex items-center justify-center gap-4">
+          <div class="h-[1px] w-12 sm:w-20 bg-amber-400/40"></div>
+          <h2 class="text-2xl sm:text-3xl font-black text-[#0B132B] uppercase tracking-wide">Past Events</h2>
+          <div class="h-[1px] w-12 sm:w-20 bg-amber-400/40"></div>
+        </div>
+        <div class="text-amber-500 text-sm font-bold">★</div>
+        <p class="text-xs sm:text-sm text-slate-500 font-bold max-w-lg mx-auto">A look back at the moments that made an impact. Filter events by academic year below.</p>
+      </div>
+
+      <!-- Filter tabs -->
+      <div class="flex flex-wrap items-center justify-center gap-3 mb-8">
+        <button 
+          class="event-filter-tab px-4 py-2 text-xs font-bold uppercase tracking-wider rounded border border-[#0B132B] bg-[#0B132B] text-amber-500 shadow-sm transition-all duration-300 outline-none" 
+          data-filter="all"
+        >
+          All
+        </button>
+        <button 
+          class="event-filter-tab px-4 py-2 text-xs font-bold uppercase tracking-wider rounded border border-slate-200 text-slate-600 hover:border-amber-400 hover:text-amber-500 transition-all duration-300 outline-none" 
+          data-filter="2025"
+        >
+          2025
+        </button>
+        <button 
+          class="event-filter-tab px-4 py-2 text-xs font-bold uppercase tracking-wider rounded border border-slate-200 text-slate-600 hover:border-amber-400 hover:text-amber-500 transition-all duration-300 outline-none" 
+          data-filter="2024"
+        >
+          2024
+        </button>
+        <button 
+          class="event-filter-tab px-4 py-2 text-xs font-bold uppercase tracking-wider rounded border border-slate-200 text-slate-600 hover:border-amber-400 hover:text-amber-500 transition-all duration-300 outline-none" 
+          data-filter="2023"
+        >
+          2023
+        </button>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8" id="past-events-grid">
+        {sortedPastEvents.map((event, index) => (
+          <div 
+            class="past-event-item-wrapper transition-all duration-300" 
+            data-year={event.date.substring(0, 4)}
+          >
+            <EventCard event={event} index={index + 10} isUpcoming={false} />
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <!-- Propose an Event CTA Banner -->
+    <section class="max-w-5xl mx-auto py-4">
+      <div class="bg-[#0B132B] rounded-2xl p-8 sm:p-12 flex flex-col md:flex-row items-center justify-between border border-slate-950 shadow-2xl relative overflow-hidden text-white">
+        <!-- Background decorative gradient glow -->
+        <div class="absolute inset-0 bg-[radial-gradient(circle_at_80%_80%,_rgba(212,175,55,0.06),_transparent_40%)] pointer-events-none"></div>
+        <div class="absolute top-0 right-0 h-32 w-32 bg-white/[0.01] rounded-bl-full pointer-events-none"></div>
+        
+        <div class="flex flex-col sm:flex-row items-center space-y-4 sm:space-y-0 sm:space-x-6 relative z-10 text-center sm:text-left">
+          <div class="h-14 w-14 bg-slate-950 border border-slate-800 text-amber-500 rounded-full flex items-center justify-center flex-shrink-0 shadow-inner">
+            <!-- Bulb/Idea Icon -->
+            <svg class="h-7 w-7" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" />
+            </svg>
+          </div>
+          <div class="space-y-1">
+            <h3 class="text-xl sm:text-2xl font-extrabold uppercase tracking-wide">Have an Idea for an Event?</h3>
+            <p class="text-xs sm:text-sm text-slate-405 font-medium max-w-xl">We'd love to hear from you! Let's collaborate to build programs that inspire, connect, and lead.</p>
+          </div>
+        </div>
+        <div class="mt-6 md:mt-0 relative z-10 flex-shrink-0">
+          <a 
+            href="/contact" 
+            class="inline-flex items-center px-6 py-3 rounded bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-extrabold uppercase tracking-wider shadow-lg shadow-amber-500/10 hover:shadow-amber-500/20 hover:scale-[1.02] transition-all duration-300"
+          >
+            Propose an Event
+            <svg class="h-4 w-4 ml-2" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+            </svg>
+          </a>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- Interactive Lightbox Modal Overlay (Minipage) -->
+  <div 
+    id="event-detail-modal" 
+    class="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 md:p-10 invisible opacity-0 transition-all duration-300 select-none pointer-events-none"
+  >
+    <!-- Dark Backdrop -->
+    <div id="modal-backdrop" class="absolute inset-0 bg-slate-950/85 backdrop-blur-sm cursor-pointer pointer-events-auto"></div>
+    
+    <!-- Modal Window Box -->
+    <div 
+      id="modal-window" 
+      class="relative bg-white rounded-2xl max-w-4xl w-full max-h-[90vh] overflow-y-auto shadow-2xl border border-slate-100 flex flex-col md:flex-row pointer-events-auto transform scale-95 transition-all duration-300"
+    >
+      
+      <!-- Left Side: Poster & Video Preview -->
+      <div class="w-full md:w-5/12 bg-slate-950 p-6 flex flex-col justify-center relative border-r border-slate-100/5 min-h-[300px] md:min-h-auto">
+        <!-- Event Poster Image -->
+        <img 
+          id="modal-poster" 
+          src="" 
+          alt="Event Poster" 
+          class="w-full h-auto max-h-[380px] object-contain rounded shadow-md mx-auto hidden" 
+        />
+        
+        <!-- Embedded Video Player -->
+        <div id="modal-video-container" class="w-full aspect-video rounded overflow-hidden shadow-md bg-black hidden mt-4">
+          <iframe 
+            id="modal-video" 
+            class="w-full h-full border-0" 
+            src="" 
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+            allowfullscreen
+          ></iframe>
+        </div>
+        
+        <!-- Media Fallback Card -->
+        <div 
+          id="modal-media-fallback" 
+          class="text-center py-16 text-slate-500 font-bold uppercase tracking-wider flex flex-col items-center justify-center space-y-3"
+        >
+          <svg class="h-10 w-10 text-slate-700" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 15.75l5.159-5.159a2.25 2.25 0 013.182 0l5.159 5.159m-1.5-1.5l1.409-1.409a2.25 2.25 0 013.182 0l2.909 2.909m-18 3.75h16.5a1.5 1.5 0 001.5-1.5V6a1.5 1.5 0 00-1.5-1.5H3.75A1.5 1.5 0 002.25 6v12a1.5 1.5 0 001.5 1.5zm10.5-11.25h.008v.008h-.008V8.25zm.375 0a.375 0 11-.75 0 .375 0 01.75 0z" />
+          </svg>
+          <span class="text-[10px] tracking-widest text-slate-650">No media preview available</span>
+        </div>
+      </div>
+      
+      <!-- Right Side: Text details & Actions -->
+      <div class="w-full md:w-7/12 p-8 sm:p-10 flex flex-col justify-between relative">
+        <!-- Close Button (X icon) -->
+        <button 
+          id="modal-close" 
+          class="absolute top-4 right-4 text-slate-400 hover:text-slate-900 hover:scale-110 transition-all duration-200 cursor-pointer" 
+          aria-label="Close details"
+        >
+          <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+
+        <div class="space-y-6">
+          <div class="space-y-2">
+            <span 
+              id="modal-category" 
+              class="inline-block px-2.5 py-0.5 rounded text-[10px] font-extrabold uppercase tracking-wider bg-amber-500/10 text-amber-600 border border-amber-500/20"
+            >
+              Category
+            </span>
+            <h2 id="modal-title" class="text-2xl sm:text-3xl font-extrabold text-slate-950 leading-tight uppercase tracking-wide">
+              Event Title
+            </h2>
+            <div class="flex items-center space-x-1.5 text-xs text-slate-500 font-extrabold uppercase tracking-wider" id="modal-date-container">
+              <svg class="h-4 w-4 text-slate-400 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+              </svg>
+              <span id="modal-date">Date</span>
+            </div>
+          </div>
+          
+          <div class="border-t border-slate-100 pt-5 space-y-5">
+            <!-- Grid info details -->
+            <div class="grid grid-cols-2 gap-4">
+              <div class="space-y-1">
+                <span class="text-[9px] text-slate-400 font-extrabold uppercase tracking-widest block">Timing</span>
+                <p id="modal-time" class="text-xs sm:text-sm text-slate-800 font-bold">Time</p>
+              </div>
+              <div class="space-y-1">
+                <span class="text-[9px] text-slate-400 font-extrabold uppercase tracking-widest block">Venue</span>
+                <p id="modal-location" class="text-xs sm:text-sm text-slate-800 font-bold truncate">Location</p>
+              </div>
+            </div>
+            
+            <!-- Description -->
+            <div class="space-y-1.5">
+              <span class="text-[9px] text-slate-400 font-extrabold uppercase tracking-widest block font-medium">About this Program</span>
+              <p id="modal-desc" class="text-xs sm:text-sm text-slate-600 leading-relaxed font-medium">
+                Full description here.
+              </p>
+            </div>
+
+            <!-- Outcome Card (Visible for past events only) -->
+            <div id="modal-outcome-section" class="bg-amber-500/[0.03] p-4 rounded border border-amber-500/10 space-y-1.5 hidden">
+              <span class="text-[9px] text-amber-600 font-extrabold uppercase tracking-widest block">Key Outcomes & Achievements</span>
+              <p id="modal-outcome" class="text-xs sm:text-sm text-slate-700 font-semibold leading-relaxed">
+                Brief outcome summaries here.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Action Register Button (Visible for upcoming events only) -->
+        <div id="modal-action-footer" class="mt-8 pt-5 border-t border-slate-100 flex justify-end">
+          <a 
+            href="" 
+            id="modal-register-btn"
+            class="inline-flex items-center px-6 py-3 rounded bg-[#0B132B] text-amber-500 border border-amber-500/80 hover:bg-amber-500 hover:text-slate-950 transition-all duration-300 text-xs font-extrabold uppercase tracking-wider shadow-md"
+          >
+            Register for Event
+            <svg class="h-4 w-4 ml-2" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+            </svg>
+          </a>
+        </div>
+      </div>
+      
+    </div>
+  </div>
+</MainLayout>
+
+<!-- Client Script: Filters Tabs & Lightbox Modal Overlay -->
+<script define:vars={{ allEvents }}>
+  // 1. FILTER TABS MECHANICAL LOGIC
+  const filterTabs = document.querySelectorAll('.event-filter-tab');
+  const pastItems = document.querySelectorAll('.past-event-item-wrapper');
+
+  filterTabs.forEach(tab => {
+    tab.addEventListener('click', () => {
+      // Clear active styles
+      filterTabs.forEach(t => {
+        t.classList.remove('bg-[#0B132B]', 'text-amber-500', 'border-[#0B132B]');
+        t.classList.add('border-slate-200', 'text-slate-600');
+      });
+      // Set active styles
+      tab.classList.add('bg-[#0B132B]', 'text-amber-500', 'border-[#0B132B]');
+      tab.classList.remove('border-slate-200', 'text-slate-600');
+
+      const filterVal = tab.getAttribute('data-filter');
+
+      pastItems.forEach(item => {
+        const itemYear = item.getAttribute('data-year');
+        if (filterVal === 'all' || itemYear === filterVal) {
+          item.classList.remove('hidden');
+        } else {
+          item.classList.add('hidden');
+        }
+      });
+    });
+  });
+
+  // 2. MODAL OVERLAY LIGHTBOX LOGIC
+  const triggers = document.querySelectorAll('.event-card-trigger');
+  const modal = document.getElementById('event-detail-modal');
+  const backdrop = document.getElementById('modal-backdrop');
+  const modalWindow = document.getElementById('modal-window');
+  const closeBtn = document.getElementById('modal-close');
+
+  const mPoster = document.getElementById('modal-poster');
+  const mVideoContainer = document.getElementById('modal-video-container');
+  const mVideo = document.getElementById('modal-video');
+  const mFallback = document.getElementById('modal-media-fallback');
+
+  const mCategory = document.getElementById('modal-category');
+  const mTitle = document.getElementById('modal-title');
+  const mDate = document.getElementById('modal-date');
+  const mTime = document.getElementById('modal-time');
+  const mLocation = document.getElementById('modal-location');
+  const mDesc = document.getElementById('modal-desc');
+  const mOutcomeSection = document.getElementById('modal-outcome-section');
+  const mOutcome = document.getElementById('modal-outcome');
+  const mActionFooter = document.getElementById('modal-action-footer');
+  const mRegisterBtn = document.getElementById('modal-register-btn');
+
+  function openModal(eventId) {
+    const event = allEvents.find(e => e.id === eventId);
+    if (!event) return;
+
+    // Category
+    if (mCategory) mCategory.textContent = event.category;
+
+    // Main Fields
+    if (mTitle) mTitle.textContent = event.title;
+    if (mDate) {
+      const d = new Date(event.date);
+      mDate.textContent = d.toLocaleDateString('en-US', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' });
+    }
+    if (mTime) mTime.textContent = event.time;
+    if (mLocation) mLocation.textContent = event.location;
+    if (mDesc) mDesc.textContent = event.description;
+
+    // Media
+    let hasMedia = false;
+    if (event.poster) {
+      mPoster.src = event.poster;
+      mPoster.classList.remove('hidden');
+      hasMedia = true;
+    } else {
+      mPoster.classList.add('hidden');
+    }
+
+    if (event.video) {
+      mVideo.src = event.video;
+      mVideoContainer.classList.remove('hidden');
+      hasMedia = true;
+    } else {
+      mVideo.src = '';
+      mVideoContainer.classList.add('hidden');
+    }
+
+    if (hasMedia) {
+      mFallback.classList.add('hidden');
+    } else {
+      mFallback.classList.remove('hidden');
+    }
+
+    // Toggling details by type: upcoming vs past
+    if (event.outcome) {
+      // Past event
+      if (mOutcome) mOutcome.textContent = event.outcome;
+      mOutcomeSection.classList.remove('hidden');
+      mActionFooter.classList.add('hidden');
+    } else {
+      // Upcoming event
+      mOutcomeSection.classList.add('hidden');
+      mActionFooter.classList.remove('hidden');
+      if (mRegisterBtn) {
+        mRegisterBtn.href = `/contact?event=${encodeURIComponent(event.title)}`;
+      }
+    }
+
+    // Animation Show
+    modal.classList.remove('invisible', 'opacity-0');
+    modal.classList.add('pointer-events-auto');
+    modalWindow.classList.remove('scale-95');
+    modalWindow.classList.add('scale-100');
+    document.body.classList.add('overflow-hidden');
+  }
+
+  function closeModal() {
+    modal.classList.add('invisible', 'opacity-0');
+    modal.classList.remove('pointer-events-auto');
+    modalWindow.classList.remove('scale-100');
+    modalWindow.classList.add('scale-95');
+    document.body.classList.remove('overflow-hidden');
+    // Clear video frame to stop music playback
+    if (mVideo) mVideo.src = '';
+  }
+
+  // Bind Triggers
+  triggers.forEach(trigger => {
+    trigger.addEventListener('click', (e) => {
+      // If user clicked directly on registration anchor, let the navigation bubble through
+      const target = e.target;
+      if (target.closest('a') && !target.closest('.event-card-trigger')) return;
+      
+      const eventId = trigger.getAttribute('data-id');
+      if (eventId) openModal(eventId);
+    });
+  });
+
+  closeBtn?.addEventListener('click', closeModal);
+  backdrop?.addEventListener('click', closeModal);
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') closeModal();
+  });
+
+  // URL query synchronizer: checks ?id=XYZ
+  const urlParams = new URLSearchParams(window.location.search);
+  const activeId = urlParams.get('id') || urlParams.get('event');
+  if (activeId) {
+    openModal(activeId);
+  }
+</script>

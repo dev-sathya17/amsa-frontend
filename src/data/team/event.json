@@ -1,0 +1,16 @@
+[
+  {
+    "id": "event-coord-1",
+    "name": "Tariq Mahmood",
+    "role": "Event Coordinator",
+    "year": "B.Tech, 4th Year",
+    "bio": "Coordinates seminar logistics, guest hospitality, and event flow."
+  },
+  {
+    "id": "event-coord-2",
+    "name": "Sophie Dubois",
+    "role": "Logistics Lead",
+    "year": "B.Tech, 3rd Year",
+    "bio": "Manages equipment rentals, lab bookings, and scheduling."
+  }
+]

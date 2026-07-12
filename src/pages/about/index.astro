@@ -1,0 +1,145 @@
+---
+import MainLayout from '../../layouts/MainLayout.astro';
+import aboutData from '../../data/about.json';
+
+const { vision, mission } = aboutData.visionMission;
+const history = aboutData.history;
+const objectives = aboutData.objectives;
+---
+
+<MainLayout title="AMSA | About Association">
+  <!-- Page Header -->
+  <div class="bg-[#0B132B] text-white py-16 border-b border-slate-900 relative overflow-hidden">
+    <!-- Subtle background gradient glow -->
+    <div class="absolute inset-0 bg-[radial-gradient(circle_at_30%_30%,_rgba(212,175,55,0.06),_transparent_50%)]"></div>
+    <div class="container mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      <span class="text-xs font-bold text-amber-500 uppercase tracking-widest mb-2 block">Student Association</span>
+      <h1 class="text-4xl font-extrabold tracking-tight sm:text-5xl uppercase">About AMSA</h1>
+      <p class="text-slate-400 font-medium text-sm sm:text-base mt-2 max-w-xl">
+        Department of Applied Mechanics and Biomedical Engineering
+      </p>
+    </div>
+  </div>
+
+  <div class="container mx-auto px-4 sm:px-6 lg:px-8 py-20 space-y-20 relative z-10">
+    
+    <!-- Section 1: Who We Are & The Department -->
+    <section class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+      <!-- Left Column: The Association -->
+      <div class="lg:col-span-6 space-y-6">
+        <div class="border-l-4 border-l-amber-500 pl-4">
+          <span class="text-xs font-bold text-amber-600 uppercase tracking-widest block">Association Profile</span>
+          <h2 class="text-3xl font-extrabold text-slate-950 mt-1">The Student Association</h2>
+        </div>
+        <div class="space-y-4 text-slate-600 text-sm sm:text-base leading-relaxed font-medium">
+          <p>
+            {history[0]}
+          </p>
+          <p>
+            {history[1]}
+          </p>
+        </div>
+      </div>
+
+      <!-- Right Column: The Department -->
+      <div class="lg:col-span-6 space-y-6">
+        <div class="border-l-4 border-l-teal-600 pl-4">
+          <span class="text-xs font-bold text-teal-650 uppercase tracking-widest block">Academic Context</span>
+          <h2 class="text-3xl font-extrabold text-slate-950 mt-1">Our Department</h2>
+        </div>
+        <div class="space-y-4 text-slate-600 text-sm sm:text-base leading-relaxed font-medium">
+          <p>
+            The Department of Applied Mechanics & Biomedical Engineering stands at the forefront of interdisciplinary research and teaching. It combines classical engineering principles with state-of-the-art biological and medical science to train specialists capable of solving complex mechanical and physiological challenges.
+          </p>
+          <p>
+            Key research areas in our department include cardiovascular mechanics, computational solid mechanics, smart sensors, tissue engineering, orthotics, prosthetic design, and medical robotics. This rich academic background directly drives our association's technical events and student initiatives.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 2: Why We Do What We Do (Highlighted Callout Card) -->
+    <section class="relative bg-[#0B132B] text-white p-8 sm:p-12 lg:p-16 rounded-2xl overflow-hidden border border-slate-950 shadow-2xl">
+      <!-- Background pattern decorations -->
+      <div class="absolute inset-0 bg-[radial-gradient(circle_at_80%_80%,_rgba(212,175,55,0.06),_transparent_40%)] pointer-events-none"></div>
+      <div class="absolute top-0 right-0 h-32 w-32 bg-white/[0.01] rounded-bl-full pointer-events-none"></div>
+      
+      <div class="relative z-10 max-w-4xl mx-auto space-y-6 text-center">
+        <span class="text-xs font-bold text-amber-500 uppercase tracking-widest block">Our Core Purpose</span>
+        <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight uppercase">Why We Do What We Do</h2>
+        <p class="text-base sm:text-lg text-slate-300 leading-relaxed font-medium max-w-3xl mx-auto">
+          At the intersection of physical mechanics and life sciences lies the potential to transform healthcare. We are driven by a simple but powerful purpose: to translate engineering principles into medical solutions that improve clinical outcomes, design better diagnostic tools, and ultimately save human lives.
+        </p>
+        <p class="text-xs sm:text-sm text-amber-400 font-bold uppercase tracking-wider max-w-2xl mx-auto pt-2">
+          By empowering the next generation of engineers with advanced computational, analytical, and practical skills, we ensure that technological innovation directly serves human health.
+        </p>
+      </div>
+    </section>
+
+    <!-- Section 3: Vision & Mission (Grid) -->
+    <section class="grid grid-cols-1 md:grid-cols-2 gap-8">
+      <!-- Vision Card -->
+      <div class="bg-slate-50/70 border border-slate-100 hover:border-amber-400/40 p-8 rounded-2xl shadow-sm hover:shadow-md transition-all duration-300">
+        <h3 class="text-2xl font-bold text-slate-900 mb-4 flex items-center gap-2">
+          <svg class="h-6 w-6 text-amber-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+            <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+          </svg>
+          Our Vision
+        </h3>
+        <p class="text-sm sm:text-base text-slate-650 leading-relaxed font-medium">{vision}</p>
+      </div>
+      
+      <!-- Mission Card -->
+      <div class="bg-slate-50/70 border border-slate-100 hover:border-teal-400/40 p-8 rounded-2xl shadow-sm hover:shadow-md transition-all duration-300">
+        <h3 class="text-2xl font-bold text-slate-900 mb-4 flex items-center gap-2">
+          <svg class="h-6 w-6 text-teal-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
+          </svg>
+          Our Mission
+        </h3>
+        <p class="text-sm sm:text-base text-slate-650 leading-relaxed font-medium">{mission}</p>
+      </div>
+    </section>
+
+    <!-- Section 4: Operational Goals -->
+    <section class="space-y-10">
+      <div class="text-center max-w-2xl mx-auto">
+        <span class="text-xs font-bold text-amber-600 uppercase tracking-widest block mb-2">Our Strategy</span>
+        <h2 class="text-3xl font-extrabold text-slate-950">Core Operational Goals</h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        {objectives.map((obj, index) => (
+          <div class="flex items-start space-x-4 bg-slate-50/40 p-6 rounded-lg border border-slate-100/80 hover:bg-white hover:border-amber-400/30 transition-all duration-300">
+            <span class="flex h-7 w-7 items-center justify-center rounded-full bg-amber-500/10 text-amber-650 text-xs font-extrabold flex-shrink-0">
+              {(index + 1)}
+            </span>
+            <p class="text-sm sm:text-base text-slate-650 font-semibold leading-relaxed pt-0.5">
+              {obj}
+            </p>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <!-- Section 5: Team Referral (Call To Action) -->
+    <section class="border-t border-slate-150 pt-16 flex flex-col items-center justify-center text-center space-y-6">
+      <div class="max-w-xl space-y-2">
+        <h3 class="text-2xl font-extrabold text-slate-950">Meet the Executive Board</h3>
+        <p class="text-sm text-slate-500 font-medium leading-relaxed">
+          Discover the student leaders, coordinators, and faculty advisors directing AMSA's academic, operational, and technical programs.
+        </p>
+      </div>
+      <a 
+        href="/team" 
+        class="inline-flex items-center px-6 py-3 rounded bg-[#0B132B] text-amber-500 border border-amber-500/80 hover:bg-amber-500 hover:text-slate-950 transition-all duration-300 font-extrabold text-sm uppercase tracking-wider shadow-md"
+      >
+        Meet the Team
+        <svg class="h-4 w-4 ml-2" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+        </svg>
+      </a>
+    </section>
+  </div>
+</MainLayout>

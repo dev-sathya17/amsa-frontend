@@ -1,0 +1,23 @@
+[
+  {
+    "id": "ann-1",
+    "title": "Admissions Open for M.Tech in Biomedical Engineering",
+    "date": "2026-06-18",
+    "category": "Admission",
+    "content": "Applications are now invited for the postgraduate program in Biomedical Engineering. Research areas include biomaterials, tissue engineering, and bio-microfluidics. Deadline for submission is July 10, 2026."
+  },
+  {
+    "id": "ann-2",
+    "title": "Dr. Sarah Jenkins wins Prestigious Research Award",
+    "date": "2026-06-12",
+    "category": "Achievement",
+    "content": "Congratulations to Dr. Sarah Jenkins for receiving the National Science Foundation Research Grant for her project on neural control of biomechanical prostheses."
+  },
+  {
+    "id": "ann-3",
+    "title": "Volunteers Needed for BioMed Expo 2026",
+    "date": "2026-06-05",
+    "category": "Event Info",
+    "content": "We are seeking student volunteers for the upcoming BioMed Expo. Opportunities available in guest coordination, technical setups, and operations. Sign up via the student portal by June 25."
+  }
+]

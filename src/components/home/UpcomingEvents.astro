@@ -1,0 +1,49 @@
+---
+import upcomingEvents from '../../data/events/upcoming.json';
+import { sortEventsByDate } from '../../utils/eventSorting.js';
+import EventCard from '../../components/EventCard.astro';
+
+// Sort events by date (ascending) and get top 3
+const sortedEvents = sortEventsByDate(upcomingEvents, true).slice(0, 3);
+---
+
+<section class="py-24 bg-transparent border-t border-slate-100">
+  <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+    
+    <!-- Section Header with decorative underline -->
+    <div class="flex flex-col sm:flex-row sm:items-end justify-between border-b border-slate-200/60 pb-5 mb-12">
+      <div class="relative">
+        <h2 class="text-3xl font-extrabold tracking-tight text-slate-950">
+          Upcoming Events
+        </h2>
+        <span class="absolute bottom-[-22px] left-0 w-24 h-1 bg-amber-400 rounded-full"></span>
+      </div>
+      <div class="mt-6 sm:mt-0">
+        <a 
+          href="/events" 
+          class="inline-flex items-center text-sm font-bold uppercase tracking-wider text-amber-600 hover:text-amber-700 transition-colors"
+        >
+          View All Events
+          <svg class="h-4 w-4 ml-1.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+          </svg>
+        </a>
+      </div>
+    </div>
+
+    <!-- Events Grid -->
+    {sortedEvents.length > 0 ? (
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mt-12">
+        {sortedEvents.map((event, index) => (
+          <EventCard event={event} index={index} />
+        ))}
+      </div>
+    ) : (
+      <div class="text-center py-12 bg-white rounded border border-slate-100 p-8">
+        <p class="text-slate-500 font-medium">No upcoming events scheduled at this time. Check back soon!</p>
+      </div>
+    )}
+
+  </div>
+</section>
+

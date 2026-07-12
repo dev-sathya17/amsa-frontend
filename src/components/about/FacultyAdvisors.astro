@@ -1,0 +1,23 @@
+---
+import advisors from '../../data/team/advisors.json';
+---
+<section class="border-t border-slate-100 pt-16">
+  <h2 class="text-2xl font-bold text-slate-900 mb-8">Faculty Advisors</h2>
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+    {advisors.map((adv) => (
+      <div class="bg-slate-50/50 p-6 rounded-xl border border-slate-100 flex items-start gap-5 hover:bg-slate-50 hover:shadow-sm transition-all duration-300">
+        <div class="h-16 w-16 rounded-full bg-slate-200 flex items-center justify-center flex-shrink-0">
+          <svg class="h-8 w-8 text-slate-400" fill="currentColor" viewBox="0 0 20 20">
+            <path fill-rule="evenodd" d="M10 9a3 3 0 100-6 3 3 0 000 6zm-7 9a7 7 0 1114 0H3z" clip-rule="evenodd" />
+          </svg>
+        </div>
+        <div>
+          <h3 class="text-lg font-bold text-slate-900 mb-1">{adv.name}</h3>
+          <p class="text-xs text-blue-700 font-bold mb-1">{adv.role}</p>
+          <p class="text-xs text-slate-500 font-semibold mb-3">{adv.department} &bull; {adv.credentials}</p>
+          <p class="text-xs text-slate-600 leading-relaxed font-medium">{adv.focus}</p>
+        </div>
+      </div>
+    ))}
+  </div>
+</section>

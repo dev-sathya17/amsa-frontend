@@ -1,0 +1,149 @@
+[
+  {
+    "id": "album-1",
+    "title": "Leadership Talk Series",
+    "date": "2024-04-24",
+    "category": "Events",
+    "description": "An inspiring session with industry leaders and research pioneers speaking on structural and leadership innovations in modern mechanics.",
+    "coverImage": "/images/carousel/slide3.png",
+    "images": [
+      "/images/carousel/slide3.png",
+      "/images/carousel/slide2.png",
+      "/images/carousel/slide4.png",
+      "/images/carousel/slide1.png"
+    ],
+    "video": "https://www.youtube.com/embed/dQw4w9WgXcQ"
+  },
+  {
+    "id": "album-2",
+    "title": "Community Service Day",
+    "date": "2024-03-10",
+    "category": "Community",
+    "description": "Our student association members coming together to clean up city parks and raise awareness on biomedical waste management.",
+    "coverImage": "/images/carousel/slide6.png",
+    "images": [
+      "/images/carousel/slide6.png",
+      "/images/carousel/slide7.png",
+      "/images/carousel/slide5.png",
+      "/images/carousel/slide1.png"
+    ]
+  },
+  {
+    "id": "album-3",
+    "title": "Annual Cultural Night",
+    "date": "2024-02-18",
+    "category": "Celebrations",
+    "description": "Relive the high-energy music, group dance, and drama performances during our annual Applied Mechanics department gathering.",
+    "coverImage": "/images/carousel/slide8.png",
+    "images": [
+      "/images/carousel/slide8.png",
+      "/images/carousel/slide6.png",
+      "/images/carousel/slide7.png"
+    ],
+    "video": "https://www.youtube.com/embed/dQw4w9WgXcQ"
+  },
+  {
+    "id": "album-4",
+    "title": "Workshop: Future Ready",
+    "date": "2024-01-05",
+    "category": "Workshops",
+    "description": "Equipping senior students with computational solid mechanics and fluid mechanics tools needed for medical devices R&D.",
+    "coverImage": "/images/carousel/slide2.png",
+    "images": [
+      "/images/carousel/slide2.png",
+      "/images/carousel/slide3.png",
+      "/images/carousel/slide4.png"
+    ]
+  },
+  {
+    "id": "album-5",
+    "title": "Inter-College Hackathon",
+    "date": "2023-11-12",
+    "category": "Competitions",
+    "description": "36-hour non-stop biomedical prototype design competition. Teams worked overnight in computing and mechanical testing facilities.",
+    "coverImage": "/images/carousel/slide5.png",
+    "images": [
+      "/images/carousel/slide5.png",
+      "/images/carousel/slide2.png",
+      "/images/carousel/slide1.png"
+    ]
+  },
+  {
+    "id": "album-6",
+    "title": "Guest Lecture Series",
+    "date": "2023-10-28",
+    "category": "Events",
+    "description": "Invited clinical experts highlighting computational cardiovascular fluid model shear stress boundaries and artificial heart valve testing.",
+    "coverImage": "/images/carousel/slide7.png",
+    "images": [
+      "/images/carousel/slide7.png",
+      "/images/carousel/slide6.png",
+      "/images/carousel/slide3.png"
+    ]
+  },
+  {
+    "id": "album-7",
+    "title": "Campus Run 2024",
+    "date": "2024-06-22",
+    "category": "Community",
+    "description": "Students and faculty members running side-by-side to promote heart health and cardiovascular diagnostics awareness on campus.",
+    "coverImage": "/images/carousel/slide1.png",
+    "images": [
+      "/images/carousel/slide1.png",
+      "/images/carousel/slide2.png",
+      "/images/carousel/slide5.png"
+    ]
+  },
+  {
+    "id": "album-8",
+    "title": "Design Thinking Workshop",
+    "date": "2024-06-15",
+    "category": "Workshops",
+    "description": "Interactive ideation session on designing patient-centered biomechanical assistive devices, orthotics, and prosthesis controls.",
+    "coverImage": "/images/carousel/slide2.png",
+    "images": [
+      "/images/carousel/slide2.png",
+      "/images/carousel/slide4.png",
+      "/images/carousel/slide3.png"
+    ]
+  },
+  {
+    "id": "album-9",
+    "title": "Freshers' Welcome Night",
+    "date": "2024-07-20",
+    "category": "Celebrations",
+    "description": "Welcome party welcoming the incoming batch of graduate mechanics and biomedical engineering students to AMSA.",
+    "coverImage": "/images/carousel/slide8.png",
+    "images": [
+      "/images/carousel/slide8.png",
+      "/images/carousel/slide5.png",
+      "/images/carousel/slide6.png"
+    ]
+  },
+  {
+    "id": "album-10",
+    "title": "Coding Bootcamp",
+    "date": "2024-06-06",
+    "category": "Workshops",
+    "description": "Hands-on Python/MATLAB bootcamp introducing simulation controls and finite element node data analysis procedures.",
+    "coverImage": "/images/carousel/slide4.png",
+    "images": [
+      "/images/carousel/slide4.png",
+      "/images/carousel/slide3.png",
+      "/images/carousel/slide2.png"
+    ]
+  },
+  {
+    "id": "album-11",
+    "title": "Behind the Scenes: Committee Prep",
+    "date": "2024-06-01",
+    "category": "Behind the Scenes",
+    "description": "AMSA student coordinators working late setting up banners, lights, and schedules for the flagship research symposium.",
+    "coverImage": "/images/carousel/slide3.png",
+    "images": [
+      "/images/carousel/slide3.png",
+      "/images/carousel/slide2.png",
+      "/images/carousel/slide8.png"
+    ]
+  }
+]

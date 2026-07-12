@@ -1,0 +1,20 @@
+[
+  {
+    "id": "workshop-1",
+    "title": "Introduction to Matlab & Simulink in Biomechanics",
+    "date": "2026-03-05",
+    "category": "Workshop",
+    "description": "An interactive bootcamp introducing students to computational mechanics simulations, modeling musculoskeletal movements, and processing sensor signals.",
+    "instructor": "Dr. Sarah Jenkins",
+    "duration": "6 Hours"
+  },
+  {
+    "id": "workshop-2",
+    "title": "Computational Fluid Dynamics (CFD) for Cardiovascular Flows",
+    "date": "2026-04-12",
+    "category": "Workshop",
+    "description": "Hands-on lab detailing finite volume meshing, setting boundary conditions, and simulating blood flow profiles in arteries using ANSYS Fluent.",
+    "instructor": "Dr. Robert Carter",
+    "duration": "8 Hours"
+  }
+]

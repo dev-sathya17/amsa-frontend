@@ -1,0 +1,20 @@
+---
+import StudentHubLayout from '../../layouts/StudentHubLayout.astro';
+---
+
+<StudentHubLayout title="Student Hub | Dashboard">
+  <h2 class="text-2xl font-bold text-slate-900 mb-4">Welcome to the Student Hub</h2>
+  <p class="text-slate-500 font-medium text-sm sm:text-base leading-relaxed mb-6">
+    This portal is maintained by AMSA to support undergraduate and postgraduate students in our department. Select any category from the menu to find textbooks, explore placement opportunities, locate active scholarship details, or research higher education programs.
+  </p>
+  <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+    <div class="p-5 border border-slate-100 rounded-lg bg-slate-50/50">
+      <h3 class="font-bold text-slate-900 mb-1 text-base">Academic Resources</h3>
+      <p class="text-xs text-slate-500 leading-relaxed font-medium">Download FEM manuals, bio-fluid slides, and musculoskeletal notes.</p>
+    </div>
+    <div class="p-5 border border-slate-100 rounded-lg bg-slate-50/50">
+      <h3 class="font-bold text-slate-900 mb-1 text-base">Industry Opportunities</h3>
+      <p class="text-xs text-slate-500 leading-relaxed font-medium">Browse direct internship postings and placement eligibility guidelines.</p>
+    </div>
+  </div>
+</StudentHubLayout>

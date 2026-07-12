@@ -1,0 +1,23 @@
+[
+  {
+    "id": "tech-1",
+    "name": "Marcus Aurelius",
+    "role": "Technical Coordinator",
+    "year": "M.Tech, 2nd Year",
+    "bio": "Expert in Finite Element Method (FEM) analysis and computational biology."
+  },
+  {
+    "id": "tech-2",
+    "name": "Priya Sharma",
+    "role": "Coding Lead",
+    "year": "B.Tech, 3rd Year",
+    "bio": "Writes custom Python scripts for biomechanical image processing."
+  },
+  {
+    "id": "tech-3",
+    "name": "Alex Mercer",
+    "role": "Robotics Specialist",
+    "year": "B.Tech, 4th Year",
+    "bio": "Designs surgical robot arms and force-feedback control systems."
+  }
+]

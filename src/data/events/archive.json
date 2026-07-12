@@ -1,0 +1,98 @@
+[
+  {
+    "id": "past-1",
+    "title": "BioMed Hackathon 2025",
+    "date": "2025-10-14",
+    "category": "Workshop",
+    "description": "A 36-hour student hackathon focusing on designing affordable prosthetic joints and bio-signal acquisition circuits.",
+    "location": "BioMed Block, Computing Lab",
+    "time": "09:00 AM - 09:00 PM (Overnight)",
+    "outcome": "Over 120 students participated; the winning team developed a 3D-printable EMG-controlled hand model.",
+    "poster": "/images/carousel/slide5.png",
+    "video": "https://www.youtube.com/embed/dQw4w9WgXcQ"
+  },
+  {
+    "id": "past-2",
+    "title": "Industrial Visit: MedTech Manufacturing Hub",
+    "date": "2025-11-12",
+    "category": "Seminar",
+    "description": "Undergraduate students toured the active manufacturing floor to observe quality control and packaging standards for surgical implants.",
+    "location": "Medtronic R&D Hub, City Industrial Area",
+    "time": "10:00 AM - 04:00 PM",
+    "outcome": "45 students attended; gained real-world insight into sterilization processes and cleanroom requirements.",
+    "poster": "/images/carousel/slide6.png",
+    "video": ""
+  },
+  {
+    "id": "past-3",
+    "title": "Guest Lecture: AI in Prosthetics",
+    "date": "2025-04-18",
+    "category": "Seminar",
+    "description": "An inspiring lecture by leading clinicians describing machine learning applications in modern upper-limb robotic prostheses.",
+    "location": "Auditorium A, Science Block",
+    "time": "02:00 PM - 04:30 PM",
+    "outcome": "85 students attended; discussed pattern recognition models for prosthetic control loop feedback.",
+    "poster": "/images/carousel/slide7.png",
+    "video": ""
+  },
+  {
+    "id": "past-4",
+    "title": "Annual Research Symposium 2024",
+    "date": "2024-09-22",
+    "category": "Conference",
+    "description": "Our flagship research presentation event showcasing student and researcher papers on biomechanics and structural modeling.",
+    "location": "Main Auditorium, Admin Block",
+    "time": "09:00 AM - 06:00 PM",
+    "outcome": "Published over 35 peer-reviewed student abstracts; 5 teams received biomedical innovation cash awards.",
+    "poster": "/images/carousel/slide3.png",
+    "video": "https://www.youtube.com/embed/dQw4w9WgXcQ"
+  },
+  {
+    "id": "past-5",
+    "title": "Solid Mechanics Computational Bootcamp",
+    "date": "2024-05-10",
+    "category": "Workshop",
+    "description": "A intensive training bootcamp on solid mechanics theory and practical ANSYS finite element modeling of structural joints.",
+    "location": "Computing Lab, Dept. of Applied Mechanics",
+    "time": "10:00 AM - 05:00 PM",
+    "outcome": "60 students certified; participants successfully simulated mechanical stress nodes in bone screws.",
+    "poster": "/images/carousel/slide2.png",
+    "video": ""
+  },
+  {
+    "id": "past-6",
+    "title": "Surgical Robotics Demonstration Day",
+    "date": "2024-02-18",
+    "category": "Workshop",
+    "description": "Undergraduate student teams presented their kinematic designs and sensor feedback loops of custom surgical arms.",
+    "location": "Robotics Lab, BioMed Annex",
+    "time": "11:00 AM - 03:30 PM",
+    "outcome": "Presented 8 working hardware models to industrial experts from medical device startups.",
+    "poster": "/images/carousel/slide4.png",
+    "video": ""
+  },
+  {
+    "id": "past-7",
+    "title": "Bio-materials Hackathon 2023",
+    "date": "2023-11-05",
+    "category": "Workshop",
+    "description": "Designing biocompatible coatings for orthopedic implants that minimize corrosion and maximize cellular adhesion.",
+    "location": "Materials Testing Facility, BioMed Block",
+    "time": "08:00 AM - 08:00 PM",
+    "outcome": "10 teams competed; the winners developed a gelatin-chitosan compound coating with antimicrobial properties.",
+    "poster": "/images/carousel/slide1.png",
+    "video": ""
+  },
+  {
+    "id": "past-8",
+    "title": "Cardiology Mechanics Seminar",
+    "date": "2023-08-12",
+    "category": "Seminar",
+    "description": "Exploring fluid mechanics and shear stresses of blood flow through synthetic heart valves using CFD tools.",
+    "location": "Seminar Hall, Science Block",
+    "time": "01:00 PM - 04:00 PM",
+    "outcome": "35 postgraduate students attended; modeled mechanical stress patterns during aortic valve closure cycles.",
+    "poster": "/images/carousel/slide8.png",
+    "video": ""
+  }
+]

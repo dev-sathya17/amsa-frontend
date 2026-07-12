@@ -1,0 +1,16 @@
+[
+  {
+    "id": "media-1",
+    "name": "Chloe Vance",
+    "role": "Media & PR Head",
+    "year": "B.Tech, 3rd Year",
+    "bio": "Manages newsletter curation, campus photography, and design guides."
+  },
+  {
+    "id": "media-2",
+    "name": "Liam Nelson",
+    "role": "Graphic Designer",
+    "year": "B.Tech, 2nd Year",
+    "bio": "Creates posters, digital graphics, and UI layouts for events."
+  }
+]

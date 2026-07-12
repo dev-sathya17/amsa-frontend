@@ -1,0 +1,110 @@
+{
+  "hero": {
+    "tagline": "TOGETHER WE GROW, TOGETHER WE LEAD.",
+    "title": "Empowering Students. Building Tomorrow.",
+    "subtitle": "Welcome to the Student Association of Applied Mechanics and Biomedical Engineering."
+  },
+  "carousel": [
+    {
+      "id": "slide-1",
+      "image": "/images/carousel/slide1.png",
+      "title": "Biomechanics Laboratory Research",
+      "description": "Postgraduate research scholars testing a prosthetic foot prototype on a digital force plate to analyze ground reaction forces and energy return."
+    },
+    {
+      "id": "slide-2",
+      "image": "/images/carousel/slide2.png",
+      "title": "Computational Fluid Dynamics Seminar",
+      "description": "An interactive lecture demonstrating high-fidelity cardiac blood flow simulations and structural valve analysis using ANSYS Fluent and LS-DYNA."
+    },
+    {
+      "id": "slide-3",
+      "image": "/images/carousel/slide3.png",
+      "title": "Annual Research Symposium 2025",
+      "description": "Highlights from our flagship event presenting peer-reviewed research papers on orthopedic biomaterials and implant design challenges."
+    },
+    {
+      "id": "slide-4",
+      "image": "/images/carousel/slide4.png",
+      "title": "Surgical Robotics Demonstration",
+      "description": "Undergraduate student teams analyzing kinematic models and control loop feedback of a custom-designed 3-DOF laparoscopy arm."
+    },
+    {
+      "id": "slide-5",
+      "image": "/images/carousel/slide5.png",
+      "title": "Medical Device Innovation Hackathon",
+      "description": "Student teams collaborating in a 36-hour sprint to design and rapid-prototype low-cost wearable health sensors and diagnostic devices."
+    },
+    {
+      "id": "slide-6",
+      "image": "/images/carousel/slide6.png",
+      "title": "Industrial Visit to Medtronic R&D Hub",
+      "description": "AMSA members exploring advanced heart valve manufacturing facilities, cleanroom operations, and quality control systems."
+    },
+    {
+      "id": "slide-7",
+      "image": "/images/carousel/slide7.png",
+      "title": "Alumni Mentorship Network Launch",
+      "description": "A networking session linking graduating students with industry specialists to discuss careers in clinical research and medical implants."
+    },
+    {
+      "id": "slide-8",
+      "image": "/images/carousel/slide8.png",
+      "title": "Department Outreach Program",
+      "description": "Demonstrating basic mechanical principles, fluid flow dynamics, and human physiology models to visiting high school science classes."
+    }
+  ],
+  "aboutSection": {
+    "tagline": "WHO WE ARE",
+    "title": "A Community of Innovators and Leaders",
+    "description": "The Student Association is the official student organization of the Department of Applied Mechanics and Biomedical Engineering. We aim to support student growth, bridge the gap between engineering principles and biological applications, and cultivate a community of future industry leaders.",
+    "ctaAboutText": "Learn More About Us",
+    "ctaAboutLink": "/about",
+    "ctaTeamText": "Meet The Team",
+    "ctaTeamLink": "/team"
+  },
+  "timeline": [
+    {
+      "year": "2020",
+      "title": "Association Foundation",
+      "description": "AMSA established by the first batch of Applied Mechanics students to bridge engineering and biology."
+    },
+    {
+      "year": "2022",
+      "title": "Flagship Research Symposium",
+      "description": "Launched the first annual Research Symposium on Biomechanical Engineering and Orthopedics."
+    },
+    {
+      "year": "2024",
+      "title": "Digital Students Hub",
+      "description": "Created the comprehensive online portal providing academic textbooks, placement records, and R&D templates."
+    },
+    {
+      "year": "2025",
+      "title": "Industry R&D Linkages",
+      "description": "Formalized internship pipelines and joint project initiatives with global medical implant manufacturers."
+    }
+  ],
+  "stats": [
+    {
+      "value": 300,
+      "suffix": "+",
+      "label": "Active Members"
+    },
+    {
+      "value": 15,
+      "suffix": "+",
+      "label": "Events Hosted"
+    },
+    {
+      "value": 50,
+      "suffix": "+",
+      "label": "Alumni Connected"
+    },
+    {
+      "value": 10,
+      "suffix": "+",
+      "label": "R&D Collaborations"
+    }
+  ]
+}

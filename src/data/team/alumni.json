@@ -1,0 +1,18 @@
+[
+  {
+    "id": "alumni-1",
+    "name": "Dr. Kenji Sato",
+    "role": "Alumni Mentor",
+    "graduationYear": "Class of 2022",
+    "currentCompany": "Medtronic Inc.",
+    "bio": "Research and Development Engineer working on active cardiac implants."
+  },
+  {
+    "id": "alumni-2",
+    "name": "Dr. Emma Watson",
+    "role": "Alumni Advisor",
+    "graduationYear": "Class of 2023",
+    "currentCompany": "Harvard Wyss Institute",
+    "bio": "Postdoctoral Fellow specializing in organ-on-a-chip technologies."
+  }
+]

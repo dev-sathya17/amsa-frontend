@@ -1,0 +1,54 @@
+---
+import { formatDate } from '../utils/dateFormatting.js';
+
+interface Props {
+  announcement: {
+    id: string;
+    title: string;
+    date: string;
+    category: string;
+    content: string;
+  };
+}
+
+const { announcement } = Astro.props;
+
+const getCategoryColor = (cat: string) => {
+  switch (cat.toLowerCase()) {
+    case 'admission':
+      return 'bg-blue-50 text-blue-700 border-blue-100';
+    case 'achievement':
+      return 'bg-purple-50 text-purple-700 border-purple-100';
+    default:
+      return 'bg-slate-50 text-slate-700 border-slate-100';
+  }
+};
+---
+
+<div class="bg-white p-6 rounded-xl border border-slate-100 shadow-sm hover:shadow-md transition-shadow duration-300 flex flex-col h-full">
+  <div class="flex items-center justify-between mb-3.5">
+    <span class={`px-2.5 py-0.5 rounded-full text-xs font-semibold border ${getCategoryColor(announcement.category)}`}>
+      {announcement.category}
+    </span>
+    <span class="text-xs text-slate-400 font-medium">
+      {formatDate(announcement.date)}
+    </span>
+  </div>
+  
+  <h3 class="text-lg font-bold text-slate-900 mb-2.5 line-clamp-2 leading-snug">
+    {announcement.title}
+  </h3>
+  
+  <p class="text-sm text-slate-500 font-medium leading-relaxed line-clamp-4 flex-grow">
+    {announcement.content}
+  </p>
+
+  <div class="mt-4 pt-3.5 border-t border-slate-50">
+    <a href="/announcements" class="inline-flex items-center text-xs font-bold text-blue-700 hover:text-blue-800 transition-colors">
+      Read Full Announcement
+      <svg class="h-3 w-3 ml-1" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+      </svg>
+    </a>
+  </div>
+</div>

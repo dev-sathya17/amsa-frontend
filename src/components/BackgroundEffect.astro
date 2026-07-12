@@ -1,0 +1,286 @@
+<canvas id="global-bg-canvas" class="fixed inset-0 w-full h-full pointer-events-none z-0 opacity-100"></canvas>
+
+<script>
+  interface Particle {
+    x: number;
+    y: number;
+    vx: number;
+    vy: number;
+    baseVx: number;
+    baseVy: number;
+    radius: number;
+    color: string;
+    connections: number[]; // Indices of other close particles
+  }
+
+  interface Pulse {
+    from: number;
+    to: number;
+    progress: number; // 0 to 1
+    speed: number;
+  }
+
+  const canvas = document.getElementById('global-bg-canvas') as HTMLCanvasElement | null;
+  if (canvas) {
+    const ctx = canvas.getContext('2d');
+    if (ctx) {
+      let particles: Particle[] = [];
+      let pulses: Pulse[] = [];
+      
+      const numParticles = 60;
+      const maxPulses = 15;
+      const mouse = { x: 0, y: 0, active: false };
+      
+      let lastScrollY = window.scrollY;
+      let scrollVelocity = 0;
+      let animationFrameId: number;
+      let isVisible = true;
+
+      // Handle Resize
+      function resizeCanvas() {
+        if (canvas) {
+          canvas.width = window.innerWidth;
+          canvas.height = window.innerHeight;
+        }
+      }
+
+      window.addEventListener('resize', resizeCanvas);
+      resizeCanvas();
+
+      // Initialize Particles (Slate, Gold, Teal representing Applied Mechanics & BioMed)
+      function initParticles() {
+        particles = [];
+        pulses = [];
+        const colors = [
+          'rgba(148, 163, 184, 0.45)', // Slate
+          'rgba(212, 175, 55, 0.45)',  // Amber/Gold
+          'rgba(13, 148, 136, 0.45)'   // Teal
+        ];
+
+        for (let i = 0; i < numParticles; i++) {
+          const baseVx = (Math.random() - 0.5) * 0.25;
+          const baseVy = (Math.random() - 0.5) * 0.25;
+          particles.push({
+            x: Math.random() * window.innerWidth,
+            y: Math.random() * window.innerHeight,
+            vx: baseVx,
+            vy: baseVy,
+            baseVx,
+            baseVy,
+            radius: Math.random() * 1.5 + 1.2,
+            color: colors[Math.floor(Math.random() * colors.length)],
+            connections: []
+          });
+        }
+      }
+
+      initParticles();
+
+      // Mouse movements
+      window.addEventListener('mousemove', (e) => {
+        mouse.x = e.clientX;
+        mouse.y = e.clientY;
+        mouse.active = true;
+      });
+
+      window.addEventListener('mouseleave', () => {
+        mouse.active = false;
+      });
+
+      // Track scroll velocity and apply lag-free parallax shift directly to particles
+      window.addEventListener('scroll', () => {
+        const currentScrollY = window.scrollY;
+        const diff = currentScrollY - lastScrollY;
+        scrollVelocity += Math.abs(diff) * 0.12;
+
+        // Shift particles vertically in the opposite direction of scroll for parallax depth
+        particles.forEach(p => {
+          p.y -= diff * 0.15;
+          
+          // Re-wrap bounds immediately if shifted out
+          if (p.y < -15) p.y = window.innerHeight + 15;
+          if (p.y > window.innerHeight + 15) p.y = -15;
+        });
+
+        lastScrollY = currentScrollY;
+      }, { passive: true });
+
+      // Update and draw traveling electricity pulses (Synaptic neural firing)
+      function updatePulses() {
+        // Spawn a new pulse when active slots are available
+        if (pulses.length < maxPulses && particles.length > 0) {
+          const randomIndex = Math.floor(Math.random() * particles.length);
+          const p = particles[randomIndex];
+          
+          if (p.connections.length > 0) {
+            const targetIndex = p.connections[Math.floor(Math.random() * p.connections.length)];
+            pulses.push({
+              from: randomIndex,
+              to: targetIndex,
+              progress: 0,
+              speed: Math.random() * 0.012 + 0.008
+            });
+          }
+        }
+
+        // Draw active pulses
+        for (let i = pulses.length - 1; i >= 0; i--) {
+          const pulse = pulses[i];
+          
+          // Neural signals speed up slightly when user is scrolling actively
+          pulse.progress += pulse.speed * (1 + scrollVelocity * 0.16);
+
+          if (pulse.progress >= 1) {
+            pulses.splice(i, 1);
+            continue;
+          }
+
+          const pFrom = particles[pulse.from];
+          const pTo = particles[pulse.to];
+
+          if (pFrom && pTo) {
+            const x = pFrom.x + (pTo.x - pFrom.x) * pulse.progress;
+            const y = pFrom.y + (pTo.y - pFrom.y) * pulse.progress;
+
+            // Draw glowing synapse tail from start node to pulse head
+            ctx!.strokeStyle = 'rgba(212, 175, 55, 0.25)';
+            ctx!.lineWidth = 1.0;
+            ctx!.beginPath();
+            ctx!.moveTo(pFrom.x, pFrom.y);
+            ctx!.lineTo(x, y);
+            ctx!.stroke();
+
+            // Draw signal pulse head (glowing gold dot)
+            ctx!.fillStyle = 'rgba(212, 175, 55, 0.95)';
+            ctx!.beginPath();
+            ctx!.arc(x, y, 2.5, 0, Math.PI * 2);
+            ctx!.fill();
+
+            // Outer pulse glow ring
+            ctx!.strokeStyle = 'rgba(212, 175, 55, 0.40)';
+            ctx!.lineWidth = 1.2;
+            ctx!.beginPath();
+            ctx!.arc(x, y, 5.5, 0, Math.PI * 2);
+            ctx!.stroke();
+          }
+        }
+      }
+
+      // Main animation loop
+      function animate() {
+        if (!canvas || !ctx || !isVisible) return;
+
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+        // Decelerate scroll velocity impulse
+        scrollVelocity *= 0.94;
+        if (scrollVelocity < 0.01) scrollVelocity = 0;
+
+        // 1. Update and Draw Particles
+        particles.forEach((p) => {
+          // Scroll turbulence: add speed surges/swirls on active scrolling
+          if (scrollVelocity > 0.02) {
+            const angle = Math.random() * Math.PI * 2;
+            const force = scrollVelocity * 0.05;
+            p.vx += Math.cos(angle) * force;
+            p.vy += Math.sin(angle) * force;
+          }
+
+          // Magnetic attraction to cursor
+          if (mouse.active) {
+            const dx = mouse.x - p.x;
+            const dy = mouse.y - p.y;
+            const dist = Math.hypot(dx, dy);
+
+            if (dist < 200) {
+              const pull = (1 - dist / 200) * 0.06;
+              p.vx += (dx / dist) * pull;
+              p.vy += (dy / dist) * pull;
+
+              // Draw faint connecting threads to cursor
+              const lineAlpha = (1 - dist / 200) * 0.22;
+              ctx.strokeStyle = `rgba(212, 175, 55, ${lineAlpha})`;
+              ctx.lineWidth = 0.6;
+              ctx.beginPath();
+              ctx.moveTo(mouse.x, mouse.y);
+              ctx.lineTo(p.x, p.y);
+              ctx.stroke();
+            }
+          }
+
+          // Slow drag recovery to base drift speed
+          p.vx += (p.baseVx - p.vx) * 0.04;
+          p.vy += (p.baseVy - p.vy) * 0.04;
+
+          // Cap max speed
+          const speed = Math.hypot(p.vx, p.vy);
+          const maxSpeed = 1.2 + scrollVelocity * 0.15;
+          if (speed > maxSpeed) {
+            p.vx = (p.vx / speed) * maxSpeed;
+            p.vy = (p.vy / speed) * maxSpeed;
+          }
+
+          // Update position coordinates
+          p.x += p.vx;
+          p.y += p.vy;
+
+          // Wrap boundaries
+          if (p.x < -15) p.x = canvas.width + 15;
+          if (p.x > canvas.width + 15) p.x = -15;
+          if (p.y < -15) p.y = canvas.height + 15;
+          if (p.y > canvas.height + 15) p.y = -15;
+
+          // Draw node
+          ctx.fillStyle = p.color;
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
+          ctx.fill();
+
+          // Reset connections for new frame calculations
+          p.connections = [];
+        });
+
+        // 2. Compute connections between close nodes (Neural Network / Mesh)
+        for (let i = 0; i < particles.length; i++) {
+          for (let j = i + 1; j < particles.length; j++) {
+            const p1 = particles[i];
+            const p2 = particles[j];
+            const dist = Math.hypot(p1.x - p2.x, p1.y - p2.y);
+
+            if (dist < 140) {
+              p1.connections.push(j);
+              p2.connections.push(i);
+
+              // Faint, clean link lines
+              const alpha = (1 - dist / 140) * 0.20;
+              ctx.strokeStyle = `rgba(148, 163, 184, ${alpha})`;
+              ctx.lineWidth = 0.6;
+              ctx.beginPath();
+              ctx.moveTo(p1.x, p1.y);
+              ctx.lineTo(p2.x, p2.y);
+              ctx.stroke();
+            }
+          }
+        }
+
+        // 3. Update & render traveling gold pulses
+        updatePulses();
+
+        animationFrameId = requestAnimationFrame(animate);
+      }
+
+      // Kick off
+      animate();
+
+      // Optimize: Pause animations when tab is backgrounded
+      document.addEventListener('visibilitychange', () => {
+        isVisible = !document.hidden;
+        if (isVisible) {
+          animate();
+        } else {
+          cancelAnimationFrame(animationFrameId);
+        }
+      });
+    }
+  }
+</script>

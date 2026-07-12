@@ -1,0 +1,12 @@
+{
+  "email": "contact@studentassociation.org",
+  "phone": "+91 98765 43210",
+  "location": "Student Association Office, Main Campus, University Name, City, State - 560001",
+  "socials": {
+    "linkedin": "https://linkedin.com/company/studentassociation",
+    "instagram": "https://instagram.com/studentassociation",
+    "github": "https://github.com/studentassociation",
+    "youtube": "https://youtube.com/studentassociation",
+    "facebook": "https://facebook.com/studentassociation"
+  }
+}

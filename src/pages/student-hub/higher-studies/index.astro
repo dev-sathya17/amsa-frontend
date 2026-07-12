@@ -1,0 +1,19 @@
+---
+import StudentHubLayout from '../../../layouts/StudentHubLayout.astro';
+import hubData from '../../../data/student-hub.json';
+const higherStudies = hubData.higherStudies;
+---
+<StudentHubLayout title="Student Hub | Higher Studies">
+  <h2 class="text-2xl font-bold text-slate-900 mb-2">Higher Studies</h2>
+  <p class="text-xs text-slate-400 font-medium mb-6">Ph.D. fellowships and Master opportunities globally in biomedical engineering.</p>
+  
+  <div class="space-y-6">
+    {higherStudies.map((hs) => (
+      <div class="p-5 border border-slate-100 rounded-lg bg-slate-50/50 space-y-2">
+        <h3 class="text-base font-bold text-slate-900">{hs.program}</h3>
+        <p class="text-xs text-blue-700 font-bold">{hs.university}</p>
+        <p class="text-[10px] text-slate-400 font-bold uppercase tracking-wider pt-2 border-t border-slate-100">Application Deadline: {hs.deadline}</p>
+      </div>
+    ))}
+  </div>
+</StudentHubLayout>

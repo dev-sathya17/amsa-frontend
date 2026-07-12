@@ -1,0 +1,21 @@
+---
+import StudentHubLayout from '../../../layouts/StudentHubLayout.astro';
+import hubData from '../../../data/student-hub.json';
+const scholarships = hubData.scholarships;
+---
+<StudentHubLayout title="Student Hub | Scholarships">
+  <h2 class="text-2xl font-bold text-slate-900 mb-2">Scholarships</h2>
+  <p class="text-xs text-slate-400 font-medium mb-6">Scholarships and fellowship programs offered in Applied Mechanics.</p>
+  
+  <div class="space-y-6">
+    {scholarships.map((schol) => (
+      <div class="p-5 border border-slate-100 rounded-lg bg-slate-50/50 space-y-3">
+        <div class="flex justify-between items-start">
+          <h3 class="text-base font-bold text-slate-900">{schol.name}</h3>
+          <span class="text-xs text-emerald-700 bg-emerald-50 border border-emerald-100 font-bold px-2 py-0.5 rounded">{schol.amount}</span>
+        </div>
+        <p class="text-xs text-slate-500 font-semibold leading-relaxed">Eligibility: <span class="text-slate-650 font-medium">{schol.eligibility}</span></p>
+      </div>
+    ))}
+  </div>
+</StudentHubLayout>

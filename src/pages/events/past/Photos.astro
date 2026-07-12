@@ -1,0 +1,33 @@
+---
+import MainLayout from '../../../layouts/MainLayout.astro';
+import pastEvents from '../../../data/events/archive.json';
+---
+
+<MainLayout title="AMSA | Past Event Photos">
+  <div class="container mx-auto px-4 sm:px-6 lg:px-8 py-12 max-w-4xl">
+    <a href="/events" class="inline-flex items-center text-sm font-semibold text-slate-500 hover:text-slate-850 mb-8 transition-colors">
+      <svg class="h-4 w-4 mr-1.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M10 19l-7-7m0 0l7-7m-7 7h18"/></svg>
+      Back to Events
+    </a>
+    
+    <h1 class="text-3xl font-extrabold text-slate-900 mb-4">Past Event Galleries</h1>
+    <p class="text-slate-500 text-sm font-medium mb-8">Photos from our academic seminars and hackathons.</p>
+    
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+      {pastEvents.map((event) => (
+        <div class="bg-white rounded-xl border border-slate-100 overflow-hidden shadow-sm hover:shadow-md transition-shadow">
+          <div class="aspect-video bg-slate-200 flex items-center justify-center text-slate-400">
+            <svg class="h-12 w-12" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 15.75l5.159-5.159a2.25 2.25 0 013.182 0l5.159 5.159m-1.5-1.5l1.409-1.409a2.25 2.25 0 013.182 0l2.909 2.909m-18 3.75h16.5a1.5 1.5 0 001.5-1.5V6a1.5 1.5 0 00-1.5-1.5H3.75A1.5 1.5 0 002.25 6v12a1.5 1.5 0 001.5 1.5zm10.5-11.25h.008v.008h-.008V8.25zm.375 0a.375 0 11-.75 0 .375 0 01.75 0z" />
+            </svg>
+          </div>
+          <div class="p-6">
+            <h3 class="text-lg font-bold text-slate-900 mb-1">{event.title}</h3>
+            <p class="text-xs text-slate-400 font-semibold mb-2">{event.date}</p>
+            <p class="text-xs text-slate-500 font-medium">{event.description}</p>
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+</MainLayout>

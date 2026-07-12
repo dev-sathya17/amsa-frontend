@@ -1,0 +1,31 @@
+---
+import MainLayout from './MainLayout.astro';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const { title = "AMSA Admin Portal", description = "Administration and maintenance portal" } = Astro.props;
+---
+
+<MainLayout title={title} description={description}>
+  <div class="admin-layout min-h-screen flex flex-col">
+    <header class="bg-gray-800 text-white p-4">
+      <h1 class="text-xl font-bold">AMSA Admin Console</h1>
+    </header>
+    <div class="flex-grow flex">
+      <aside class="w-64 bg-gray-100 p-4 border-r border-gray-200">
+        <!-- Admin navigation -->
+        <p class="text-sm font-semibold text-gray-500 uppercase tracking-wider mb-2">Management</p>
+        <ul class="space-y-1">
+          <li><a href="#" class="block p-2 hover:bg-gray-200 rounded">Content Management</a></li>
+          <li><a href="#" class="block p-2 hover:bg-gray-200 rounded">Settings</a></li>
+        </ul>
+      </aside>
+      <main class="flex-grow p-8">
+        <slot />
+      </main>
+    </div>
+  </div>
+</MainLayout>

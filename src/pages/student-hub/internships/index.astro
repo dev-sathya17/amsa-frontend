@@ -1,0 +1,24 @@
+---
+import StudentHubLayout from '../../../layouts/StudentHubLayout.astro';
+import hubData from '../../../data/student-hub.json';
+const internships = hubData.internships;
+---
+<StudentHubLayout title="Student Hub | Internship Postings">
+  <h2 class="text-2xl font-bold text-slate-900 mb-2">Internship Opportunities</h2>
+  <p class="text-xs text-slate-400 font-medium mb-6">Active applications for internships and industrial training positions.</p>
+  
+  <div class="space-y-6">
+    {internships.map((item) => (
+      <div class="p-5 border border-slate-100 rounded-lg bg-slate-50/50 space-y-3">
+        <div class="flex justify-between items-start">
+          <div>
+            <h3 class="text-base font-bold text-slate-900">{item.role}</h3>
+            <p class="text-xs text-blue-750 font-bold">{item.company}</p>
+          </div>
+          <span class="text-[10px] text-red-655 bg-red-50 border border-red-100 font-bold px-2 py-0.5 rounded">Deadline: {item.deadline}</span>
+        </div>
+        <p class="text-xs text-slate-500 font-semibold leading-relaxed">Requirements: <span class="text-slate-650 font-medium">{item.requirements}</span></p>
+      </div>
+    ))}
+  </div>
+</StudentHubLayout>

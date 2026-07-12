@@ -1,0 +1,72 @@
+{
+  "industryPartners": [
+    {
+      "id": "ind-1",
+      "name": "Medtronic Research Labs",
+      "collaborationType": "Joint Research & Guest Lectures",
+      "description": "Collaborating on modeling arterial flow and validating biocompatible stents."
+    },
+    {
+      "id": "ind-2",
+      "name": "ANSYS Inc.",
+      "collaborationType": "Software Licences & Bootcamps",
+      "description": "Providing student licenses and technical experts for Finite Element modeling bootcamps."
+    }
+  ],
+  "academicPartners": [
+    {
+      "id": "acad-1",
+      "name": "MIT Department of Biological Engineering",
+      "collaborationType": "Student Exchange & Summer Research",
+      "description": "Offering exchange slots for postgraduate students working on micro-implant sensor designs."
+    },
+    {
+      "id": "acad-2",
+      "name": "Stanford Cardiovascular Simulation Group",
+      "collaborationType": "Co-authored Publications",
+      "description": "Sharing physiological simulation models to analyze ventricular shear stress distributions."
+    }
+  ],
+  "sponsors": [
+    {
+      "id": "spons-1",
+      "name": "Apex Medical Instruments",
+      "tier": "Gold Sponsor",
+      "contribution": "Financially sponsored the AMSA BioMed Hackathon 2025."
+    },
+    {
+      "id": "spons-2",
+      "name": "Siemens Healthineers",
+      "tier": "Silver Sponsor",
+      "contribution": "Supported the purchase of advanced sensor acquisition kits for the student lab."
+    }
+  ],
+  "internshipPartners": [
+    {
+      "id": "intern-1",
+      "name": "BioDevices Corp.",
+      "duration": "3 - 6 Months",
+      "description": "Recruiting undergraduate interns for hardware validation and testing."
+    },
+    {
+      "id": "intern-2",
+      "name": "Cognitive Biomechanics Group",
+      "duration": "Summer Internships",
+      "description": "Hiring interns for data annotation and motion capture analysis."
+    }
+  ],
+  "outreach": [
+    {
+      "id": "out-1",
+      "title": "Bio-STEM School Seminars",
+      "audience": "High School Students",
+      "description": "Delivering presentations and interactive experiments demonstrating mechanical principles in human biology."
+    },
+    {
+      "id": "out-2",
+      "title": "Community Health Camp",
+      "audience": "Local Municipalities",
+      "description": "Providing blood pressure and musculoskeletal posture assessments using student-built portable sensors."
+    }
+  ]
+}

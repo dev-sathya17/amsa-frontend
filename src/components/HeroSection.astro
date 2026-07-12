@@ -1,0 +1,14 @@
+---
+interface Props {
+  title?: string;
+  subtitle?: string;
+  backgroundImage?: string;
+}
+const { title = "Welcome to AMSA", subtitle = "Applied Mechanics & Biomedical Engineering Association", backgroundImage } = Astro.props;
+---
+<div class="relative bg-blue-900 text-white py-24 px-8 text-center" style={backgroundImage ? `background-image: url(${backgroundImage});` : ''}>
+  <div class="relative z-10 max-w-3xl mx-auto">
+    <h1 class="text-4xl md:text-6xl font-bold mb-4">{title}</h1>
+    <p class="text-lg md:text-xl text-blue-100 mb-8">{subtitle}</p>
+  </div>
+</div>

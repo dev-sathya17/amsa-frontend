@@ -1,0 +1,32 @@
+---
+import MainLayout from '../../../layouts/MainLayout.astro';
+import workshops from '../../../data/events/workshops.json';
+---
+
+<MainLayout title="AMSA | Workshops">
+  <div class="container mx-auto px-4 sm:px-6 lg:px-8 py-12 max-w-4xl">
+    <a href="/events" class="inline-flex items-center text-sm font-semibold text-slate-500 hover:text-slate-850 mb-8 transition-colors">
+      <svg class="h-4 w-4 mr-1.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M10 19l-7-7m0 0l7-7m-7 7h18"/></svg>
+      Back to Events
+    </a>
+    
+    <h1 class="text-3xl font-extrabold text-slate-900 mb-2">Technical Workshops</h1>
+    <p class="text-slate-500 text-sm font-medium mb-8">Bootcamps on simulation models, coding platforms, and mechanics analysis.</p>
+    
+    <div class="space-y-8">
+      {workshops.map((ws) => (
+        <div class="bg-white p-6 rounded-xl border border-slate-100 shadow-sm space-y-4">
+          <div class="flex items-center justify-between">
+            <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-indigo-50 text-indigo-700 border border-indigo-100">{ws.category}</span>
+          </div>
+          <h2 class="text-xl font-bold text-slate-900">{ws.title}</h2>
+          <p class="text-sm text-slate-605 leading-relaxed font-medium">{ws.description}</p>
+          <div class="flex justify-between items-center text-xs font-bold text-slate-500 pt-2 border-t border-slate-50">
+            <span>Instructor: <span class="text-slate-800 font-semibold">{ws.instructor}</span></span>
+            <span>Duration: <span class="text-slate-800 font-semibold">{ws.duration}</span></span>
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+</MainLayout>

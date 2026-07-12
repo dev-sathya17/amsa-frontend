@@ -1,0 +1,268 @@
+{
+  "advisors": [
+    {
+      "id": "advisor-1",
+      "name": "Dr. Robert Carter",
+      "role": "Head of Department (HOD)",
+      "vertical": "Patrons & Advisors",
+      "image": "/images/team/hod.png",
+      "email": "robert.carter@university.edu",
+      "socials": {
+        "linkedin": "https://linkedin.com/in/dr-robert-carter-ams",
+        "instagram": "https://instagram.com/dr_robert_carter"
+      }
+    },
+    {
+      "id": "advisor-2",
+      "name": "Dr. Alice Wang",
+      "role": "Chief Faculty Advisor",
+      "vertical": "Patrons & Advisors",
+      "image": "/images/team/advisor.png",
+      "email": "alice.wang@university.edu",
+      "socials": {
+        "linkedin": "https://linkedin.com/in/dr-alice-wang-biomech",
+        "instagram": "https://instagram.com/dr_alice_wang"
+      }
+    }
+  ],
+  "secretaries": [
+    {
+      "id": "sec-1",
+      "name": "Sarah Miller",
+      "role": "President & General Secretary",
+      "vertical": "Secretaries",
+      "image": "/images/team/student_f1.png",
+      "email": "sarah.miller@university.edu",
+      "socials": {
+        "linkedin": "https://linkedin.com/in/sarah-miller-student",
+        "instagram": "https://instagram.com/sarah_miller_ams"
+      }
+    },
+    {
+      "id": "sec-2",
+      "name": "David Kross",
+      "role": "Vice President",
+      "vertical": "Secretaries",
+      "image": "/images/team/student_m2.png",
+      "email": "david.kross@university.edu",
+      "socials": {
+        "linkedin": "https://linkedin.com/in/david-kross-ams",
+        "instagram": "https://instagram.com/david_kross"
+      }
+    },
+    {
+      "id": "sec-3",
+      "name": "Elena Rostova",
+      "role": "Executive Secretary",
+      "vertical": "Secretaries",
+      "image": "/images/team/student_f2.png",
+      "email": "elena.rostova@university.edu",
+      "socials": {
+        "linkedin": "https://linkedin.com/in/elena-rostova-ams",
+        "instagram": "https://instagram.com/elena_rostova"
+      }
+    },
+    {
+      "id": "sec-4",
+      "name": "Julian Chen",
+      "role": "Treasurer & Finance Secretary",
+      "vertical": "Secretaries",
+      "image": "/images/team/student_m1.png",
+      "email": "julian.chen@university.edu",
+      "socials": {
+        "linkedin": "https://linkedin.com/in/julian-chen-ams",
+        "instagram": "https://instagram.com/julian_chen"
+      }
+    }
+  ],
+  "verticals": [
+    {
+      "category": "Technical & R&D",
+      "members": [
+        {
+          "id": "tech-1",
+          "name": "Marcus Aurelius",
+          "role": "Technical Coordinator",
+          "vertical": "Technical & R&D",
+          "image": "",
+          "email": "marcus.a@university.edu",
+          "socials": {
+            "linkedin": "https://linkedin.com/in/marcus-a-ams",
+            "instagram": "https://instagram.com/marcus_a"
+          }
+        },
+        {
+          "id": "tech-2",
+          "name": "Priya Sharma",
+          "role": "Coding Lead",
+          "vertical": "Technical & R&D",
+          "image": "",
+          "email": "priya.s@university.edu",
+          "socials": {
+            "linkedin": "https://linkedin.com/in/priya-s-ams",
+            "instagram": "https://instagram.com/priya_s"
+          }
+        },
+        {
+          "id": "tech-3",
+          "name": "Alex Mercer",
+          "role": "Robotics Specialist",
+          "vertical": "Technical & R&D",
+          "image": "",
+          "email": "alex.m@university.edu",
+          "socials": {
+            "linkedin": "https://linkedin.com/in/alex-m-ams",
+            "instagram": "https://instagram.com/alex_m"
+          }
+        },
+        {
+          "id": "tech-4",
+          "name": "Devendra Verma",
+          "role": "Simulation Specialist",
+          "vertical": "Technical & R&D",
+          "image": "",
+          "email": "devendra.v@university.edu",
+          "socials": {
+            "linkedin": "https://linkedin.com/in/devendra-v-ams",
+            "instagram": "https://instagram.com/devendra_v"
+          }
+        }
+      ]
+    },
+    {
+      "category": "Events & Operations",
+      "members": [
+        {
+          "id": "event-1",
+          "name": "Tariq Mahmood",
+          "role": "Event Coordinator",
+          "vertical": "Events & Operations",
+          "image": "",
+          "email": "tariq.m@university.edu",
+          "socials": {
+            "linkedin": "https://linkedin.com/in/tariq-m-ams",
+            "instagram": "https://instagram.com/tariq_m"
+          }
+        },
+        {
+          "id": "event-2",
+          "name": "Sophie Dubois",
+          "role": "Logistics Lead",
+          "vertical": "Events & Operations",
+          "image": "",
+          "email": "sophie.d@university.edu",
+          "socials": {
+            "linkedin": "https://linkedin.com/in/sophie-d-ams",
+            "instagram": "https://instagram.com/sophie_d"
+          }
+        },
+        {
+          "id": "event-3",
+          "name": "Ryan Reynolds",
+          "role": "Operations Manager",
+          "vertical": "Events & Operations",
+          "image": "",
+          "email": "ryan.r@university.edu",
+          "socials": {
+            "linkedin": "https://linkedin.com/in/ryan-r-ams",
+            "instagram": "https://instagram.com/ryan_r"
+          }
+        },
+        {
+          "id": "event-4",
+          "name": "Aisha Patel",
+          "role": "Hospitality Lead",
+          "vertical": "Events & Operations",
+          "image": "",
+          "email": "aisha.p@university.edu",
+          "socials": {
+            "linkedin": "https://linkedin.com/in/aisha-p-ams",
+            "instagram": "https://instagram.com/aisha_p"
+          }
+        }
+      ]
+    },
+    {
+      "category": "Media, PR & Design",
+      "members": [
+        {
+          "id": "media-1",
+          "name": "Chloe Vance",
+          "role": "Media & PR Head",
+          "vertical": "Media, PR & Design",
+          "image": "",
+          "email": "chloe.v@university.edu",
+          "socials": {
+            "linkedin": "https://linkedin.com/in/chloe-v-ams",
+            "instagram": "https://instagram.com/chloe_v"
+          }
+        },
+        {
+          "id": "media-2",
+          "name": "Liam Nelson",
+          "role": "Graphic Designer",
+          "vertical": "Media, PR & Design",
+          "image": "",
+          "email": "liam.n@university.edu",
+          "socials": {
+            "linkedin": "https://linkedin.com/in/liam-n-ams",
+            "instagram": "https://instagram.com/liam_n"
+          }
+        },
+        {
+          "id": "media-3",
+          "name": "Samantha Gomez",
+          "role": "Public Relations Lead",
+          "vertical": "Media, PR & Design",
+          "image": "",
+          "email": "samantha.g@university.edu",
+          "socials": {
+            "linkedin": "https://linkedin.com/in/samantha-g-ams",
+            "instagram": "https://instagram.com/samantha_g"
+          }
+        }
+      ]
+    },
+    {
+      "category": "Alumni Relations & Collaborations",
+      "members": [
+        {
+          "id": "alumni-1",
+          "name": "Kenji Sato",
+          "role": "Alumni Relations Head",
+          "vertical": "Alumni Relations & Collaborations",
+          "image": "",
+          "email": "kenji.s@university.edu",
+          "socials": {
+            "linkedin": "https://linkedin.com/in/kenji-s-ams",
+            "instagram": "https://instagram.com/kenji_s"
+          }
+        },
+        {
+          "id": "alumni-2",
+          "name": "Emma Watson",
+          "role": "Collaborations Lead",
+          "vertical": "Alumni Relations & Collaborations",
+          "image": "",
+          "email": "emma.w@university.edu",
+          "socials": {
+            "linkedin": "https://linkedin.com/in/emma-w-ams",
+            "instagram": "https://instagram.com/emma_w"
+          }
+        },
+        {
+          "id": "alumni-3",
+          "name": "Kabir Mehta",
+          "role": "Industrial Liaison",
+          "vertical": "Alumni Relations & Collaborations",
+          "image": "",
+          "email": "kabir.m@university.edu",
+          "socials": {
+            "linkedin": "https://linkedin.com/in/kabir-m-ams",
+            "instagram": "https://instagram.com/kabir_m"
+          }
+        }
+      ]
+    }
+  ]
+}

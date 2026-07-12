@@ -1,0 +1,48 @@
+---
+import announcements from '../../data/announcements/announcements.json';
+import AnnouncementCard from '../../components/AnnouncementCard.astro';
+import Button from '../../components/Button.astro';
+
+// Display top 3 latest announcements
+const latestAnnouncements = announcements
+  .sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime())
+  .slice(0, 3);
+---
+
+<section class="py-20 bg-white">
+  <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+    
+    <!-- Header -->
+    <div class="flex flex-col md:flex-row md:items-end justify-between mb-12">
+      <div class="max-w-2xl">
+        <span class="text-xs font-bold text-blue-700 uppercase tracking-widest mb-2 block">
+          Stay Informed
+        </span>
+        <h2 class="text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl">
+          Latest Announcements
+        </h2>
+      </div>
+      <div class="mt-4 md:mt-0">
+        <Button href="/announcements" variant="secondary" class="border border-slate-200">
+          View Notice Board
+        </Button>
+      </div>
+    </div>
+
+    <!-- Grid -->
+    {latestAnnouncements.length > 0 ? (
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        {latestAnnouncements.map((ann) => (
+          <div class="flex-grow">
+            <AnnouncementCard announcement={ann} />
+          </div>
+        ))}
+      </div>
+    ) : (
+      <div class="text-center py-12 bg-slate-50 rounded-xl border border-slate-100 p-8">
+        <p class="text-slate-500 font-medium">No announcements published recently.</p>
+      </div>
+    )}
+
+  </div>
+</section>

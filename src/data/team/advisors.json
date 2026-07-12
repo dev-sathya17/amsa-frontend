@@ -1,0 +1,18 @@
+[
+  {
+    "id": "advisor-1",
+    "name": "Dr. Robert Carter",
+    "role": "Chief Faculty Advisor",
+    "department": "Biomedical Engineering Division",
+    "credentials": "Ph.D., Biomechanics (MIT)",
+    "focus": "Orthopedic implants, bio-fluid dynamics, and computational tissue modeling."
+  },
+  {
+    "id": "advisor-2",
+    "name": "Dr. Alice Wang",
+    "role": "Co-Faculty Advisor",
+    "department": "Applied Mechanics Division",
+    "credentials": "Ph.D., Structural & Solid Mechanics (Stanford)",
+    "focus": "Finite element analysis, smart materials, and structural health monitoring."
+  }
+]

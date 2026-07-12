@@ -1,0 +1,24 @@
+---
+import contactData from '../../data/contact.json';
+const { location, email, phone } = contactData;
+---
+<section class="bg-white p-6 rounded-xl border border-slate-100 shadow-sm space-y-4">
+  <h2 class="text-xl font-bold text-slate-900">Our Location</h2>
+  
+  <div class="space-y-3 text-xs leading-relaxed text-slate-500 pt-2 border-t border-slate-50 font-medium">
+    <div class="flex items-start space-x-3">
+      <span class="text-blue-650 font-bold flex-shrink-0 mt-0.5">📍</span>
+      <span>{location}</span>
+    </div>
+    
+    <div class="flex items-center space-x-3">
+      <span class="text-blue-650 font-bold flex-shrink-0">✉️</span>
+      <a href={`mailto:${email}`} class="hover:text-blue-700 transition-colors">{email}</a>
+    </div>
+
+    <div class="flex items-center space-x-3">
+      <span class="text-blue-650 font-bold flex-shrink-0">📞</span>
+      <a href={`tel:${phone}`} class="hover:text-blue-700 transition-colors">{phone}</a>
+    </div>
+  </div>
+</section>

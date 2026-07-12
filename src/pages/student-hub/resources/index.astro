@@ -1,0 +1,24 @@
+---
+import StudentHubLayout from '../../../layouts/StudentHubLayout.astro';
+import hubData from '../../../data/student-hub.json';
+const resources = hubData.resources;
+---
+<StudentHubLayout title="Student Hub | Academic Resources">
+  <h2 class="text-2xl font-bold text-slate-900 mb-2">Academic Resources</h2>
+  <p class="text-xs text-slate-400 font-medium mb-6">Recommended materials for study and laboratory coursework.</p>
+  
+  <div class="space-y-4">
+    {resources.map((res) => (
+      <div class="p-4 bg-white border border-slate-100 rounded-lg shadow-sm flex items-center justify-between hover:bg-slate-50 transition-colors">
+        <div>
+          <span class="text-[10px] text-blue-700 font-bold uppercase tracking-wider block mb-0.5">{res.type}</span>
+          <h3 class="text-sm font-bold text-slate-900">{res.title}</h3>
+        </div>
+        <div class="flex items-center space-x-4">
+          <span class="text-[10px] text-slate-400 font-bold uppercase tracking-wider">{res.size}</span>
+          <button class="text-blue-700 hover:text-blue-800 font-bold text-xs">Download</button>
+        </div>
+      </div>
+    ))}
+  </div>
+</StudentHubLayout>

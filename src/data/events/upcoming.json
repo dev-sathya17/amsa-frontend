@@ -1,0 +1,35 @@
+[
+  {
+    "id": "event-1",
+    "title": "International Conference on Biomechanics",
+    "date": "2026-09-18",
+    "category": "Conference",
+    "description": "Gathering global pioneers to discuss breakthroughs in orthopedic implants, soft tissue modeling, and cardiovascular simulation.",
+    "location": "Auditorium 2, Main Campus",
+    "time": "09:00 AM - 05:00 PM",
+    "poster": "/images/carousel/slide3.png",
+    "video": "https://www.youtube.com/embed/dQw4w9WgXcQ"
+  },
+  {
+    "id": "event-2",
+    "title": "Hands-on Workshop: FEM in Orthopedics",
+    "date": "2026-07-15",
+    "category": "Workshop",
+    "description": "Learn finite element modeling of bones and joints using industry-standard simulation software in our computing lab.",
+    "location": "Simulation Lab, BioMed Block",
+    "time": "02:00 PM - 06:00 PM",
+    "poster": "/images/carousel/slide2.png",
+    "video": ""
+  },
+  {
+    "id": "event-3",
+    "title": "Seminar: Robotics in Minimally Invasive Surgery",
+    "date": "2026-08-05",
+    "category": "Seminar",
+    "description": "Invited lecture on the design challenges, control algorithms, and clinical deployments of surgical robotics.",
+    "location": "Seminar Hall, Dept. of Applied Mechanics",
+    "time": "11:00 AM - 01:00 PM",
+    "poster": "/images/carousel/slide4.png",
+    "video": ""
+  }
+]

@@ -1,0 +1,16 @@
+{
+  "visionMission": {
+    "vision": "To be a leading student association that cultivates analytical rigor and interdisciplinary innovation in computational mechanics, smart structures, biomechanics, and medical engineering.",
+    "mission": "Our mission is to bridge academia and industry by organizing technical workshops, supporting research initiatives, providing career-readiness portals, and establishing collaborations that empower student development in applied mechanics and biomedical engineering."
+  },
+  "history": [
+    "The Applied Mechanics and Biomedical Engineering Student Association (AMSA) was founded to unite student interests in mechanics, materials science, and medical systems. As technologies became increasingly interdisciplinary, students required a platform to explore structural mechanics alongside tissue engineering and diagnostic instrumentation.",
+    "Since its inception, AMSA has grown into a vibrant department community. It hosts annual symposia, research workshops, and alumni mentorship networks, serving as the core voice and growth platform for undergraduate and postgraduate students in the department."
+  ],
+  "objectives": [
+    "Foster academic excellence through study resources, lecture series, and hands-on workshops on simulations and coding.",
+    "Strengthen industry readiness by facilitating industrial tours, professional internships, and guest lectures from market leaders.",
+    "Encourage innovation and entrepreneurship in medical devices and computational mechanics.",
+    "Build a strong collaborative community of alumni, scholars, and industry partners to guide current students."
+  ]
+}
